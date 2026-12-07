@@ -10,53 +10,48 @@
   ******************************************************************************
   */
 
-
-#include "platform.h"
+#include <Arduino.h>
 #include <Wire.h>
+#include "platform.h"
 
-uint8_t VL53L4CD_RdDWord(Dev_t dev, uint16_t RegisterAdress, uint32_t *value)
-{
-	uint8_t status = 255;
-
-	/* To be filled by customer. Return 0 if OK */
-	/* Warning : For big endian platforms, fields 'RegisterAdress' and 'value' need to be swapped. */
-	#error "This code is empty, please populate the function with valid code for your processor."
-
-	return status;
+uint8_t VL53L4CD_RdDWord(Dev_t dev, uint16_t RegisterAddress, uint32_t *value) {
+	if(readBytes<uint32_t>(dev, RegisterAddress, value))	{
+		return 255;
+	}
+	return 0;
 }
 
-uint8_t VL53L4CD_RdWord(Dev_t dev, uint16_t RegisterAdress, uint16_t *value)
-{
-	uint8_t status = 255;
-	
-	/* To be filled by customer. Return 0 if OK */
-	/* Warning : For big endian platforms, fields 'RegisterAdress' and 'value' need to be swapped. */
-	#error "This code is empty, please populate the function with valid code for your processor."
+uint8_t VL53L4CD_RdWord(Dev_t dev, uint16_t RegisterAddress, uint16_t *value) {
+	if(readBytes<uint16_t>(dev, RegisterAddress, value))	{
+		return 255;
+	}
+	return 0;
 
-	return status;
 }
 
-uint8_t VL53L4CD_RdByte(Dev_t dev, uint16_t RegisterAdress, uint8_t *value) {
-	uint8_t status = 255;
-	return status;
+uint8_t VL53L4CD_RdByte(Dev_t dev, uint16_t RegisterAddress, uint8_t *value) {
+	if(readBytes<uint8_t>(dev, RegisterAddress, value))	{
+		return 255;
+	}
+	return 0;
 }
 
 uint8_t VL53L4CD_WrByte(Dev_t dev, uint16_t RegisterAddress, uint8_t value) {
-	if(writeBytes(dev, RegisterAddress, value, sizeof(value)) != sizeof(value)) {
+	if(writeBytes<uint8_t>(dev, RegisterAddress, value) != sizeof(value)) {
 		return 255;
 	}
 	return 0;
 }
 
-uint8_t VL53L4CD_WrWord(Dev_t dev, uint16_t RegisterAdress, uint16_t value) {
-	if(writeBytes(dev, RegisterAddress, value, sizeof(value)) != sizeof(value)) {
+uint8_t VL53L4CD_WrWord(Dev_t dev, uint16_t RegisterAddress, uint16_t value) {
+	if(writeBytes<uint16_t>(dev, RegisterAddress, value) != sizeof(value)) {
 		return 255;
 	}
 	return 0;
 }
 
-uint8_t VL53L4CD_WrDWord(Dev_t dev, uint16_t RegisterAdress, uint32_t value) {
-	if(writeBytes(dev, RegisterAddress, value, sizeof(value)) != sizeof(value)) {
+uint8_t VL53L4CD_WrDWord(Dev_t dev, uint16_t RegisterAddress, uint32_t value) {
+	if(writeBytes<uint32_t>(dev, RegisterAddress, value) != sizeof(value)) {
 		return 255;
 	}
 	return 0;
@@ -64,7 +59,7 @@ uint8_t VL53L4CD_WrDWord(Dev_t dev, uint16_t RegisterAdress, uint32_t value) {
 }
 
 uint8_t VL53L4CD_WaitMs(Dev_t dev, uint32_t TimeMs) {
-	// TODO: Implement the function
+	delay(TimeMs);
 }
 
 // Check that we recieved an acknowledge
@@ -77,16 +72,44 @@ bool checkAck(uint8_t status) {
 }
 
 // Read in bytes
-size_t readBytes(Dev_t dev, uint16_t RegisterAddress, size_t size) {
-	Wire.requestFrom(dev, size);
-	while(Wire.available()) {
-		
+template<typename T>
+size_t readBytes(Dev_t dev, uint16_t RegisterAddress, T* value) {
+	// Create a pointer to a memory location
+	T readLine = 0;
+	size_t currByte = 0;
+	const size_t size = sizeof(T);
+
+	Wire.beginTransmission(dev);
+	Wire.write((uint8_t) (RegisterAddress >> 8));
+	Wire.write((uint8_t)RegisterAddress);
+	Wire.endTransmission();
+	
+
+	// Address from reads requires lowest bit to be 1
+	if(Wire.requestFrom(dev, size)) {
+		return 0;
 	}
+
+	while(Wire.available() && currByte < size) {
+		// Ready the current byte on the line
+		uint8_t temp = (uint8_t) Wire.read();
+
+		// The first byte should be the I2C address of the read device (LSB 1)
+		// Otherwise, it is a databyte and we continue to read
+		readLine = (readLine << 8) | temp;
+		currByte++;
+	}
+
+	// Copy the value that was read into the value pointer
+	*value = readLine;
+	return 0; // ACK, read occurred succesfully
 }
 
 // Send/write bytes 
-size_t writeBytes(Dev_t dev, uint16_t RegisterAddress, uint32_t data, size_t size) {
+template<typename T>
+size_t writeBytes(Dev_t dev, uint16_t RegisterAddress, T data) {
 	size_t bytesWritten = 0;
+	const size_t size = sizeof(T);
 
 	if(size == 0 || size > sizeof(data)) {
 		return 0;

@@ -18,6 +18,10 @@
 #include <stdint.h>
 #include <string.h>
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /**
 * VL53L4CD device instance.
 */
@@ -77,5 +81,9 @@ uint8_t VL53L4CD_WrDWord(Dev_t dev, uint16_t RegisterAdress, uint32_t value);
  */
 
 uint8_t VL53L4CD_WaitMs(Dev_t dev, uint32_t TimeMs);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif	// _PLATFORM_H_
