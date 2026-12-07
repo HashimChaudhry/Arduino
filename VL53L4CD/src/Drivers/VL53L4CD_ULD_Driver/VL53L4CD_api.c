@@ -528,7 +528,7 @@ VL53L4CD_Error  VL53L4CD_GetOffset(
 		int16_t *p_offset)
 {
 	VL53L4CD_Error status = VL53L4CD_ERROR_NONE;
-	int16_t temp;
+	uint16_t temp;
 
 	status |= VL53L4CD_RdWord(dev,VL53L4CD_RANGE_OFFSET_MM, &temp);
 

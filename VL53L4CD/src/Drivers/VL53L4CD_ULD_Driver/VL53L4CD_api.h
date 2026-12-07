@@ -14,7 +14,11 @@
 #ifndef VL53L4CD_API_H_
 #define VL53L4CD_API_H_
 
-#include "platform.h"
+#include "../Platform/platform.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 /**
  *  @brief Driver version
@@ -402,5 +406,9 @@ VL53L4CD_Error VL53L4CD_GetSigmaThreshold(
  */
 
 VL53L4CD_Error VL53L4CD_StartTemperatureUpdate(Dev_t dev);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif  //VL53L4CD_API_H_

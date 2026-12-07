@@ -1,0 +1,9 @@
+{
+  "additionalFiles": "../../../../..,../../../../..,../../../../..,../../../../..,../../../../..,../../../../..,../../..,../../..",
+  "compiler.optimization_flags": "-Og",
+  "customBuildProperties": "",
+  "fqbn": "arduino:renesas_uno:unor4wifi",
+  "hardwareFolders": "/home/hashim/.arduino15/packages/arduino/hardware/renesas_uno/1.6.0,/home/hashim/.arduino15/packages/arduino/hardware/renesas_uno/1.6.0",
+  "otherLibrariesFolders": "/home/hashim/Arduino/libraries",
+  "sketchLocation": "/home/hashim/ArduinoProjects/VL53L4CD"
+}
