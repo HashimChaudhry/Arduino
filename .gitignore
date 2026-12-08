@@ -1,0 +1,7 @@
+lib/
+include/
+share/
+pyvenv.cfg
+bin/
+lib64
+build/
