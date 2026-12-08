@@ -39,8 +39,7 @@ bool VL53L4CDSensor::isDataValid() {
 }
 
 void VL53L4CDSensor::printData() {
+	Serial.print(millis()); 
+	Serial.print(",");
 	Serial.println(this->data.distance_mm);
 }
-
-
-	
