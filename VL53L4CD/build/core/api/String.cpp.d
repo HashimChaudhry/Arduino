@@ -1,7 +1,0 @@
-/home/hashim/ArduinoProjects/VL53L4CD/build/core/api/String.cpp.o: \
- /home/hashim/.arduino15/packages/arduino/hardware/renesas_uno/1.6.0/cores/arduino/api/String.cpp \
- /home/hashim/.arduino15/packages/arduino/hardware/renesas_uno/1.6.0/cores/arduino/api/String.h \
- /home/hashim/.arduino15/packages/arduino/hardware/renesas_uno/1.6.0/cores/arduino/api/deprecated-avr-comp/avr/pgmspace.h \
- /home/hashim/.arduino15/packages/arduino/hardware/renesas_uno/1.6.0/cores/arduino/api/Common.h \
- /home/hashim/.arduino15/packages/arduino/hardware/renesas_uno/1.6.0/cores/arduino/api/itoa.h \
- /home/hashim/.arduino15/packages/arduino/hardware/renesas_uno/1.6.0/cores/arduino/api/deprecated-avr-comp/avr/dtostrf.h
